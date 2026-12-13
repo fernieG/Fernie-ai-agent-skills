@@ -39,3 +39,10 @@ Do not mark a proposal "approved" merely because it is recommended. Record actua
 - evidence locator.
 
 This file is a generic template, not a delegation of enterprise authority.
+
+## Cross-functional requirement changes
+
+| Requirement / change | Requester | Process owner | Rule owner | Data owner | Approval authority | Consulted roles | Evidence / status |
+|---|---|---|---|---|---|---|---|
+
+Unverified authority is a decision rights gap; do not infer approval from participation or job title.
