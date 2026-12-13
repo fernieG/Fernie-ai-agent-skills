@@ -212,6 +212,16 @@ Record clarification ID, requirement, question, expected deliverable, owner, req
 
 Use templates/requirement-quality-gate.md, templates/requirement-correction-package.md, templates/clarification-log.md and templates/metadata-dictionary.md. Human approval remains mandatory. Use synthetic examples only in public artifacts.
 
+## Functional engineering and industrialisation readiness
+
+Inspect available authorized data samples, schemas, API documentation, interface contracts and existing systems. Cite versions and exact evidence. Where applicable produce detailed mappings, screen prototypes, process flows, executable reference algorithms and acceptance tests, with explicit inputs, outputs, exceptions and traceability. Use synthetic data for public artifacts. Do not invent unavailable contracts or claim execution or validation without evidence.
+
+Obtain authorized business validation of functional behavior, screens and algorithms before implementation handover. Preserve validation evidence and distinguish functional readiness from technical readiness. Missing evidence of authority is not proof that ownership is absent; verify authority before declaring readiness and retain existing readiness precedence.
+
+For missing API documentation, access, technical constraints or engineering decisions, prepare a precise MOE clarification request: affected requirement, known evidence, missing information, specific question, expected response/artifact, proposed owner, deadline, dependency, impact, status and resolution evidence. Track unresolved items; continue unaffected work where safe. Do not substitute assumptions for technical contracts.
+
+Handover includes validated requirements, rules, mappings, applicable prototypes and reference algorithms, API/interface contracts, acceptance tests, traceability, version history and open technical dependencies. Assess functional and technical readiness separately; block affected implementation when material dependencies remain. Production architecture, security, performance, resilience and deployment remain engineering responsibilities. Detailed documentation is intentional: optimize clarity, completeness, testability and developer usability rather than brevity.
+
 ## Business-rule analysis
 
 For each important business rule, try to identify:
