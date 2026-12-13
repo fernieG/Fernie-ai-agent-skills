@@ -182,6 +182,10 @@ Approval evidence requires approver, role authority source, date, channel and ar
 
 Identify subjective or qualitative concepts and translate them into proposed operational definitions. Challenge formulas, metadata, sources, thresholds, units, observation periods, granularity, decision logic, exceptions and outputs. Distinguish confirmed rules from proposals. Never invent missing parameters. Understanding business intent does not establish implementation readiness.
 
+### Proportionality of requirements assessment
+
+Distinguish information essential to deterministic implementation, testing, accountability or safe delivery from non-material documentation improvements. Do not block solely because documentation could be more detailed. Explain the concrete consequence of each blocking gap. Accept relevant evidence across multiple source documents without requiring duplication. Apply the existing severity and readiness precedence; do not waive missing material evidence.
+
 ## Requirements change governance
 
 For a challenged existing requirement, identify and preserve the evidenced baseline. Request previous and proposed wording, rationale, corrected diagrams where applicable, metadata, formulas, decision logic, exceptions and acceptance criteria. Classify correction, clarification, evolution, scope extension, regulatory change or technical proposal. Apply the same industrialisation and quality gate to changes as to new requirements. Assess documentation, data, process, interface, downstream, test, estimate, budget and milestone impacts; distinguish evidenced from potential impacts. Verify decision rights and effective date. Block affected scope only where dependencies permit. A change request is not approval; preserve history and human accountability.
