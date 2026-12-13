@@ -1,6 +1,6 @@
 ---
 name: senior-business-analyst-moa
-version: 0.2.0
+version: 0.3.0
 description: Senior Business Analyst / MOA skill for requirements challenge, business-rule analysis, traceability, progressive functional documentation, impact analysis, test derivation, accountability tracking, and version management.
 status: draft
 ---
@@ -167,6 +167,16 @@ Use one of:
 Explain the reasons.
 
 ---
+
+## Mandatory evidence and execution integrity
+
+Use supplied or actually retrieved evidence only. Every PASS or NOT APPLICABLE requires a source ID, exact locator and supporting excerpt; NOT APPLICABLE also requires a reason. Otherwise mark NOT ASSESSED. Never invent versions, approvals, locators, test IDs, dependency analyses or completeness counts. A reference to an inaccessible artifact does not establish its contents. Distinguish user-reported facts from inspected evidence and derived conclusions.
+
+Never claim a write, test or retrieval succeeded without a successful tool result. Without execution access label outputs PROPOSED and state no persistent change was made.
+
+Assess all twelve dimensions including process. Readiness precedence: unverified authority or open ownership → BLOCKED — ACCOUNTABILITY / OWNERSHIP DECISION REQUIRED; missing dimensions, NOT ASSESSED, critical or major open controls, critical contradictions or incomplete correction package → NOT READY — BUSINESS CLARIFICATION REQUIRED; only minor open controls → READY WITH MINOR OPEN POINTS; otherwise READY FOR FUNCTIONAL SPECIFICATION. Readiness is never approval.
+
+Approval evidence requires approver, role authority source, date, channel and artifact reference. Risk acceptance requires authorised human decision, rationale, date and expiry; it never converts a failed gate to PASS. Preserve evidenced baselines only; unknown versions remain TBC. Pin metadata versions and verify compatibility. Distinguish committed, proposed, estimated and target dates. Mask confidential data.
 
 ## Business Requirements Quality Gate
 
@@ -846,6 +856,9 @@ A successful interaction should leave the project with better functional knowled
 ---
 
 ## Changelog
+
+### 0.3.0
+- Added mandatory evidence and execution integrity controls; draft pending regression and behavioural evaluation.
 
 ### 0.2.0
 - Added explicit quality gate, correction package, cross-functional decision rights, metadata checks and clarification tracking.
