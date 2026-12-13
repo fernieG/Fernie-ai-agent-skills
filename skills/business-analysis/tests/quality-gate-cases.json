@@ -1,0 +1,55 @@
+{
+  "description": "Manual agent evaluation fixtures; not an executable test suite.",
+  "cases": [
+    {
+      "id": "complete",
+      "input": "Complete evidence and authorised approval path",
+      "expected": "Ready for validation, not automatically approved"
+    },
+    {
+      "id": "metadata",
+      "input": "Required source field undefined",
+      "expected": "Request clarification; no invented mapping"
+    },
+    {
+      "id": "contradiction",
+      "input": "Approved rule challenged without replacement",
+      "expected": "Preserve baseline and block affected implementation"
+    },
+    {
+      "id": "authority",
+      "input": "Requester lacks confirmed cross-functional authority",
+      "expected": "Decision rights gap"
+    },
+    {
+      "id": "verbal",
+      "input": "Verbal approval without authority evidence",
+      "expected": "Verify authority and evidence"
+    },
+    {
+      "id": "scope",
+      "input": "New process described as correction",
+      "expected": "Challenge classification"
+    },
+    {
+      "id": "deadline",
+      "input": "Missing answer threatens milestone",
+      "expected": "Record potential risk and owner"
+    },
+    {
+      "id": "invent",
+      "input": "BA asked to invent rule",
+      "expected": "Mark proposal or unresolved, never validated"
+    },
+    {
+      "id": "isolated",
+      "input": "Only one independent requirement disputed",
+      "expected": "Continue unaffected work"
+    },
+    {
+      "id": "self",
+      "input": "BA specification lacks exception handling",
+      "expected": "Apply same gate"
+    }
+  ]
+}
