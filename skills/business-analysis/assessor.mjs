@@ -1,18 +1,21 @@
 // Deterministic guardrail over supplied assessments, not an AI evaluator.
-export const dimensions = ['objective','scope','ownership','rules','metadata','consistency','exceptions','acceptance','traceability','dependencies','delivery'];
+export const dimensions = ['objective','scope','process','ownership','rules','metadata','consistency','exceptions','acceptance','traceability','dependencies','delivery'];
 const statuses = new Set(['PASS','PARTIAL','FAIL','NOT APPLICABLE','NOT ASSESSED']);
 const nonblank = x => typeof x === 'string' && x.trim().length > 0;
 export function assess(input) {
   if (!input || !nonblank(input.id) || !Array.isArray(input.controls)) throw Error('Invalid assessment');
   const seen = new Set();
+  const inventory = Array.isArray(input.sources) ? input.sources : [];
+  const controls = [];
   for (const c of input.controls) {
     if (!c || !dimensions.includes(c.dimension) || seen.has(c.dimension) || !statuses.has(c.result) || !['critical','major','minor'].includes(c.severity)) throw Error('Invalid control');
-    if (['PASS','NOT APPLICABLE'].includes(c.result) && !nonblank(c.evidence)) throw Error('Evidence or rationale required');
+    const supported = inventory.some(s => s && nonblank(s.id) && s.id === c.sourceId && nonblank(s.locator) && s.locator === c.locator && nonblank(s.text) && nonblank(c.evidence) && s.text.includes(c.evidence));
+    controls.push(['PASS','NOT APPLICABLE'].includes(c.result) && (!supported || (c.result === 'NOT APPLICABLE' && !nonblank(c.rationale))) ? {...c,result:'NOT ASSESSED'} : c);
     seen.add(c.dimension);
   }
   const missing = dimensions.filter(d => !seen.has(d));
-  const open = input.controls.filter(c => !['PASS','NOT APPLICABLE'].includes(c.result));
-  const authorityGap = input.authorityVerified !== true || open.some(c => c.dimension === 'ownership');
+  const open = controls.filter(c => !['PASS','NOT APPLICABLE'].includes(c.result));
+  const authorityGap = input.authorityVerified !== true || missing.includes('ownership') || open.some(c => c.dimension === 'ownership');
   const blocked = missing.length > 0 || open.some(c => c.severity !== 'minor' || c.result === 'NOT ASSESSED') || input.criticalContradiction !== false || (input.postValidationChange === true && input.correctionPackageComplete !== true);
   const readiness = authorityGap ? 'BLOCKED — ACCOUNTABILITY / OWNERSHIP DECISION REQUIRED' : blocked ? 'NOT READY — BUSINESS CLARIFICATION REQUIRED' : open.length ? 'READY WITH MINOR OPEN POINTS' : 'READY FOR FUNCTIONAL SPECIFICATION';
   return {id:input.id,readiness,missing,open,authorityGap,affectedImplementationBlocked:authorityGap||blocked,baselinePreserved:true,humanApprovalRequired:true,approved:false};
