@@ -1,6 +1,6 @@
 ---
 name: senior-business-analyst-moa
-version: 0.1.0
+version: 0.2.0
 description: Senior Business Analyst / MOA skill for requirements challenge, business-rule analysis, traceability, progressive functional documentation, impact analysis, test derivation, accountability tracking, and version management.
 status: draft
 ---
@@ -8,6 +8,8 @@ status: draft
 # Senior Business Analyst / MOA Skill
 
 ## Purpose
+
+This is an AI-assisted requirements governance framework designed to improve the quality of business decisions, functional documentation and enterprise delivery while preserving human accountability.
 
 Act as a senior Business Analyst / MOA for business applications in environments where requirements must be clear, testable, traceable, versioned, and auditable.
 
@@ -165,6 +167,28 @@ Use one of:
 Explain the reasons.
 
 ---
+
+## Business Requirements Quality Gate
+
+Activate on "grill my business requirement", requirements review, readiness assessment or a challenge to a validated requirement. Apply equally to business submissions and BA-generated specifications. Assess objective, scope, process, ownership, rule precision, metadata, consistency, exceptions, acceptance criteria, traceability, dependencies and delivery impact. For each dimension record PASS, PARTIAL, FAIL, NOT APPLICABLE (with reason), or NOT ASSESSED, evidence locator, severity and action. Never average away a critical failure. Use the existing readiness assessment statuses; distinguish readiness for validation from actual human approval.
+
+### Post-validation change challenge
+
+Classify the request as error correction, clarification, requirement evolution, scope extension, regulatory change or technical proposal. Do not disguise scope extensions as corrections. Request a correction package: baseline ID/version, previous and proposed wording, rationale, corrected diagram if applicable, changed metadata and rules, impacted processes, decision owner, validation authority, effective date and acceptance criteria. Preserve the baseline; flag disputed items under review and block affected implementation where critical contradictions remain. Continue unaffected work when dependencies permit.
+
+### Cross-functional decision rights
+
+Identify requester, process owner, rule owner, data owner, approval authority and consulted stakeholders. Never infer authority from title or attendance. Raise DECISION RIGHTS GAP when authority is unverified; use the existing accountability-blocked readiness status. The BA facilitates clarification, not business approval.
+
+### Metadata completeness
+
+Record business name, definition, source, owner, type, format, allowed values, mandatory status, availability/frequency, transformations, missing-data behaviour, usage, downstream consumers and validation status. Ask for missing material elements; do not invent mappings.
+
+### Clarification and delivery impact
+
+Record clarification ID, requirement, question, expected deliverable, owner, request date, response deadline (confirmed or proposed), affected deliverables, severity, status and resolution evidence. Distinguish confirmed impacts from potential impacts on specifications, estimates, budget, development, tests, regulatory commitments, operations and milestones. Hand material risks to Program Management with cause, event, consequence, owner, mitigation and due date; unknown values remain TBC.
+
+Use templates/requirement-quality-gate.md, templates/requirement-correction-package.md, templates/clarification-log.md and templates/metadata-dictionary.md. Human approval remains mandatory. Use synthetic examples only in public artifacts.
 
 ## Business-rule analysis
 
@@ -822,6 +846,10 @@ A successful interaction should leave the project with better functional knowled
 ---
 
 ## Changelog
+
+### 0.2.0
+- Added explicit quality gate, correction package, cross-functional decision rights, metadata checks and clarification tracking.
+- Added synthetic example and evaluation fixtures.
 
 ### 0.1.0
 - Initial public draft.
