@@ -2,10 +2,11 @@
 
 Requirement ID / version: TBC
 
-| Dimension | Result | Evidence | Severity | Action / owner |
+| Dimension | Result | Evidence (source ID / locator / excerpt; N/A rationale) | Severity | Action / owner |
 |---|---|---|---|---|
 | Objective | NOT ASSESSED | | | |
 | Scope | NOT ASSESSED | | | |
+| Process | NOT ASSESSED | | | |
 | Ownership | NOT ASSESSED | | | |
 | Rules | NOT ASSESSED | | | |
 | Metadata | NOT ASSESSED | | | |
