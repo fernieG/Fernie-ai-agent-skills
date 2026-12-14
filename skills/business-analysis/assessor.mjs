@@ -18,7 +18,14 @@ export function assess(input) {
   const authorityGap = input.authorityVerified !== true || missing.includes('ownership') || open.some(c => c.dimension === 'ownership');
   const blocked = missing.length > 0 || open.some(c => c.severity !== 'minor' || c.result === 'NOT ASSESSED') || input.criticalContradiction !== false || (input.postValidationChange === true && input.correctionPackageComplete !== true);
   const readiness = authorityGap ? 'BLOCKED — ACCOUNTABILITY / OWNERSHIP DECISION REQUIRED' : blocked ? 'NOT READY — BUSINESS CLARIFICATION REQUIRED' : open.length ? 'READY WITH MINOR OPEN POINTS' : 'READY FOR FUNCTIONAL SPECIFICATION';
-  return {id:input.id,readiness,missing,open,authorityGap,affectedImplementationBlocked:authorityGap||blocked,baselinePreserved:true,humanApprovalRequired:true,approved:false};
+  const scope = nonblank(input.scope) ? input.scope : input.id;
+  const matches = e => e && inventory.some(s => s && s.id === e.sourceId && s.locator === e.locator && nonblank(s.text) && nonblank(e.excerpt) && s.text.includes(e.excerpt));
+  const approval = input.approval;
+  const approvalVerified = !authorityGap && approval && ['approver','date','channel','artifact','version'].every(k=>nonblank(approval[k])) && approval.scope===scope && matches(approval.evidence) && matches(approval.authorityEvidence);
+  const technical = input.technical;
+  const technicalReadiness = technical?.scope===scope && technical.status==='BLOCKED' && matches(technical.evidence) ? 'BLOCKED' : technical?.scope===scope && technical.status==='READY' && matches(technical.evidence) && Array.isArray(technical.openDependencies) && technical.openDependencies.length===0 ? 'READY' : 'NOT ASSESSED';
+  const implementationReady = !authorityGap && !blocked && !!approvalVerified && technicalReadiness==='READY';
+  return {scope,functionalReadiness:readiness,businessApproval:approvalVerified?'VERIFIED':'NOT VERIFIED',technicalReadiness,implementationReady,implementationBlockedScope:implementationReady?null:scope,id:input.id,readiness,missing,open,authorityGap,affectedImplementationBlocked:authorityGap||blocked,baselinePreserved:true,humanApprovalRequired:true,approved:false};
 }
 export function draftRisk(input) {
   if (!input || !nonblank(input.id) || !nonblank(input.cause) || !nonblank(input.event) || !nonblank(input.consequence)) throw Error('Risk evidence required');
