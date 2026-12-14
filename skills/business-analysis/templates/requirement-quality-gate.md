@@ -17,5 +17,8 @@ Requirement ID / version: TBC
 | Dependencies | NOT ASSESSED | | | |
 | Delivery impact | NOT ASSESSED | | | |
 
-Readiness: TBC
-Human approval: TBC
+Affected scope: TBC
+Functional readiness (existing gate): TBC
+Business approval / evidence: NOT VERIFIED
+Technical readiness / contract evidence / dependencies: NOT ASSESSED
+Overall implementation readiness / blocked scope: TBC
