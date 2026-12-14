@@ -1,6 +1,6 @@
 ---
 name: senior-business-analyst-moa
-version: 0.3.0
+version: 0.3.1
 description: Senior Business Analyst / MOA skill for requirements challenge, business-rule analysis, traceability, progressive functional documentation, impact analysis, test derivation, accountability tracking, and version management.
 status: draft
 ---
@@ -221,6 +221,10 @@ Obtain authorized business validation of functional behavior, screens and algori
 For missing API documentation, access, technical constraints or engineering decisions, prepare a precise MOE clarification request: affected requirement, known evidence, missing information, specific question, expected response/artifact, proposed owner, deadline, dependency, impact, status and resolution evidence. Track unresolved items; continue unaffected work where safe. Do not substitute assumptions for technical contracts.
 
 Handover includes validated requirements, rules, mappings, applicable prototypes and reference algorithms, API/interface contracts, acceptance tests, traceability, version history and open technical dependencies. Assess functional and technical readiness separately; block affected implementation when material dependencies remain. Production architecture, security, performance, resilience and deployment remain engineering responsibilities. Detailed documentation is intentional: optimize clarity, completeness, testability and developer usability rather than brevity.
+
+
+### Scoped readiness and handover (mandatory)
+For every readiness review or implementation handover run all twelve dimensions per independently deliverable scope. For exploratory questions use targeted analysis, explicitly not a readiness assessment. Never waive material evidence. Report three separate states per scope: functional readiness (existing four gate statuses), business approval (VERIFIED or NOT VERIFIED, with approval evidence), technical readiness (READY, BLOCKED or NOT ASSESSED, with contract evidence and dependencies). A purely technical dependency may pass the functional dependency control only when its impact and separation are evidenced; never treat it as resolved. Do not mark implementation ready unless functional gate permits, authorized approval is verified and technical readiness is READY. Report overall readiness and affected scope; continue independent work only with evidenced independence. Use templates/functional-handover.md and clarification-log.md. Provide concrete developer mappings, behavior, errors and test inputs/expected outputs, not merely a list of artifacts; link detailed specifications without a page limit.
 
 ## Business-rule analysis
 
@@ -878,6 +882,9 @@ A successful interaction should leave the project with better functional knowled
 ---
 
 ## Changelog
+
+### 0.3.1
+- Scoped functional, approval and technical readiness; developer handover and MOE clarification controls.
 
 ### 0.3.0
 - Added mandatory evidence and execution integrity controls; draft pending regression and behavioural evaluation.
