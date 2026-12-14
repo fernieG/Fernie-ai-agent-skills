@@ -22,3 +22,6 @@ test('fabricated excerpt blocks',()=>{const x=ready();x.controls[0].evidence='in
 test('missing inventory blocks',()=>{const x=ready();delete x.sources;assert.equal(assess(x).affectedImplementationBlocked,true)});
 test('NA without rationale blocks',()=>{const x=ready();x.controls[0].result='NOT APPLICABLE';assert.equal(assess(x).affectedImplementationBlocked,true)});
 test('authority precedence',()=>{const x=ready();x.authorityVerified=false;x.controls[0].result='FAIL';assert.match(assess(x).readiness,/^BLOCKED/)});
+
+test('scoped technical dependency blocks implementation independently',()=>{const x=ready();const e={sourceId:'S1',locator:'§1',excerpt:'Synthetic source §1'};const r=assess({...x,scope:'catalogue',technical:{scope:'catalogue',status:'BLOCKED',evidence:e}});assert.equal(r.functionalReadiness,'READY FOR FUNCTIONAL SPECIFICATION');assert.equal(r.technicalReadiness,'BLOCKED');assert.equal(r.implementationReady,false);assert.equal(r.implementationBlockedScope,'catalogue')});
+test('missing technical evidence cannot imply readiness',()=>{const r=assess({...ready(),technical:{scope:'BR-1',status:'READY',openDependencies:[]}});assert.equal(r.technicalReadiness,'NOT ASSESSED');assert.equal(r.implementationReady,false)});
