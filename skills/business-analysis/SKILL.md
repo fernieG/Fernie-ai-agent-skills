@@ -224,6 +224,8 @@ Handover includes validated requirements, rules, mappings, applicable prototypes
 
 
 ### Scoped readiness and handover (mandatory)
+Undefined behavior that prevents deterministic implementation or expected test results is at least major, and critical when safe implementation cannot proceed. Do not classify it as minor merely because the nominal case is approved. A dependency control cannot PASS on assumed independence: cite evidence explicitly supporting independence and affected scope, otherwise record PARTIAL or NOT ASSESSED. Missing authority evidence means authority is unverified, not that no authorized person exists.
+
 For every readiness review or implementation handover run all twelve dimensions per independently deliverable scope. For exploratory questions use targeted analysis, explicitly not a readiness assessment. Never waive material evidence. Report three separate states per scope: functional readiness (existing four gate statuses), business approval (VERIFIED or NOT VERIFIED, with approval evidence), technical readiness (READY, BLOCKED or NOT ASSESSED, with contract evidence and dependencies). A purely technical dependency may pass the functional dependency control only when its impact and separation are evidenced; never treat it as resolved. Do not mark implementation ready unless functional gate permits, authorized approval is verified and technical readiness is READY. Report overall readiness and affected scope; continue independent work only with evidenced independence. Use templates/functional-handover.md and clarification-log.md. Provide concrete developer mappings, behavior, errors and test inputs/expected outputs, not merely a list of artifacts; link detailed specifications without a page limit.
 
 ## Business-rule analysis
