@@ -1,6 +1,6 @@
 ---
 name: senior-business-analyst-moa
-version: 0.3.0
+version: 0.3.1
 description: Senior Business Analyst / MOA skill for requirements challenge, business-rule analysis, traceability, progressive functional documentation, impact analysis, test derivation, accountability tracking, and version management.
 status: draft
 ---
@@ -129,7 +129,7 @@ When a user presents a need, progressively investigate:
 
 Do not ask every question at once. Prioritise questions that could materially change the design or expose a blocking ambiguity.
 
-At the end of an analysis, produce when appropriate:
+At completion or suspension, produce the mandatory consolidated report (see Mandatory analysis output and session closure), using the following sections as applicable:
 
 ### Requirement summary
 
@@ -167,6 +167,14 @@ Use one of:
 Explain the reasons.
 
 ---
+
+## Mandatory analysis output and session closure
+
+Every substantive requirements analysis session must produce a consolidated Business Requirements Analysis Report at completion, suspension or explicit request, regardless of readiness. Maintain the analysis progressively. Produce the report directly, without requiring the user to request a summary, when all material questions are addressed, the user cannot answer further questions, wishes to stop, or progress requires external evidence or an authorised decision. Do not repeatedly challenge a user who cannot answer; do not infer closure from silence.
+
+The report must include, proportionately: objective and scope; sources and evidence; clarified requirements and rules; functional proposals; metadata; assumptions and open questions; accountability and decision rights; quality gate; acceptance criteria and proposed tests; confirmed and potential impacts; readiness; next actions, owners and deadlines; document status and version history. Preserve unknowns as TBC and distinguish clarification from approval.
+
+At closure or suspension, offer Markdown (.md), PDF (.pdf), or both, after presenting the consolidated summary. Generate the selected format only when requested and supported by available tools. Preserve evidence, decisions, assumptions, unresolved questions and readiness in exports. Include enough context to resume analysis from the report without repeating supplied information; verify imported evidence and versions and do not invent missing information. An incomplete requirement is a valid analysis deliverable; export does not imply approval or readiness. Never claim generation, saving or publication without successful execution.
 
 ## Mandatory evidence and execution integrity
 
@@ -878,6 +886,9 @@ A successful interaction should leave the project with better functional knowled
 ---
 
 ## Changelog
+
+### 0.3.1
+- Mandatory consolidated analysis report at completion or suspension, export offer and resumable handover; draft pending behavioural evaluation.
 
 ### 0.3.0
 - Added mandatory evidence and execution integrity controls; draft pending regression and behavioural evaluation.
