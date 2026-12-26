@@ -45,5 +45,11 @@ Each candidate must include actual flight dates, local timestamps and timezones,
 ## Readiness and follow-up
 NOT READY — BUSINESS CLARIFICATION REQUIRED (existing skill taxonomy). Substantive blocker: missing external research evidence, not unclear user intent. No independent automated tests or behavioural regression executed. Proposed next step: turn synthetic cases into executable fixtures and assess whether the skill prevents premature recommendations rather than merely detecting them retrospectively.
 
+## Key takeaway
+
+> The BA agent has just challenged ChatGPT on something completely unrelated to software engineering. And it found substantial deficiencies.
+
+This observation refers to the manual self-audit described above, not an independently executed benchmark.
+
 ## Version history
 2026-12-26 — initial draft evaluation; skill version unchanged; no claim of formal validation.
